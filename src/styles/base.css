@@ -92,8 +92,11 @@ a:hover .arrow {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arrow {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -226,7 +229,7 @@ a:hover .arrow {
   border-bottom: 2px solid var(--graphite);
   border-radius: 0;
   background: transparent;
-  color: var(--ochre);
+  color: var(--ochre-text);
   font: inherit;
   font-style: italic;
   letter-spacing: -0.01em;
@@ -243,17 +246,13 @@ a:hover .arrow {
 }
 
 .hero__field::placeholder {
-  color: var(--ochre);
+  color: var(--ochre-text);
   opacity: 1;
-}
-
-.hero__field:focus::placeholder {
-  opacity: 0.45;
 }
 
 .hero__field:focus {
   outline: none;
-  border-bottom-color: var(--ochre);
+  border-bottom-color: var(--ochre-text);
 }
 
 .hero__field:focus-visible {
@@ -300,8 +299,8 @@ a:hover .arrow {
 }
 
 .niches__button[aria-pressed='true'] {
-  color: var(--ochre);
-  text-decoration-color: var(--ochre);
+  color: var(--ochre-text);
+  text-decoration-color: var(--ochre-text);
   cursor: default;
 }
 
@@ -376,12 +375,6 @@ a:hover .arrow {
   animation-delay: calc(var(--i) * 70ms);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mini__block {
-    animation: none;
-  }
-}
-
 .mini__nav {
   display: flex;
   justify-content: space-between;
@@ -401,7 +394,7 @@ a:hover .arrow {
   display: flex;
   gap: 16px;
   flex: none;
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
 .mini__hero {
@@ -409,10 +402,25 @@ a:hover .arrow {
 }
 
 .mini__eyebrow {
-  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--m-accent);
+  opacity: 0.72;
+}
+
+/* accent as a mark, not as small text (several accents fail 4.5:1 on their bg) */
+.mini__eyebrow::before {
+  content: '';
+  width: 16px;
+  height: 2px;
+  background: var(--m-accent);
+}
+
+.mini[data-niche='nails'] .mini__eyebrow {
+  justify-content: center;
 }
 
 .mini__title {
@@ -461,8 +469,8 @@ a:hover .arrow {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 16px;
-  font-size: 11px;
-  opacity: 0.6;
+  font-size: 12px;
+  opacity: 0.72;
 }
 
 /* niche character */

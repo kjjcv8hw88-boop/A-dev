@@ -24,7 +24,9 @@ const contrast = (a, b) => {
 export default function MiniSite({ nicheId, name, animateKey }) {
   const n = NICHES[nicheId]
   const { bg, fg, accent } = n.palette
-  const onAccent = contrast(accent, bg) > contrast(accent, fg) ? bg : fg
+  const onAccent = [bg, fg, '#ffffff'].reduce((best, c) =>
+    contrast(accent, c) > contrast(accent, best) ? c : best,
+  )
 
   return (
     <div

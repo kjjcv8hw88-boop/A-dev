@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { NICHES, NICHE_IDS, previewName, toDomain } from '../data/niches.js'
 import { loadFont } from '../lib/loadFont.js'
 import { TELEGRAM } from '../data/contacts.js'
@@ -15,13 +15,17 @@ export default function Hero() {
   const niche = NICHES[nicheId]
   const name = previewName(input, nicheId)
 
-  useEffect(() => {
-    for (const family of new Set([niche.fonts.display, niche.fonts.body])) {
+  // Called on hover/focus (head start) and again on click, before the state change,
+  // so the font request is in flight before the MiniSite starts assembling.
+  function warmFonts(id) {
+    const { display, body } = NICHES[id].fonts
+    for (const family of new Set([display, body])) {
       if (!SITE_FONTS.has(family)) loadFont(family)
     }
-  }, [niche])
+  }
 
   function pickNiche(id) {
+    warmFonts(id)
     if (id === nicheId) return
     setNicheId(id)
     setAssembly((k) => k + 1)
@@ -74,6 +78,8 @@ export default function Hero() {
                   className="niches__button"
                   aria-pressed={id === nicheId}
                   onClick={() => pickNiche(id)}
+                  onPointerEnter={() => warmFonts(id)}
+                  onFocus={() => warmFonts(id)}
                 >
                   {NICHES[id].label}
                 </button>

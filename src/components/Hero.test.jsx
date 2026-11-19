@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { beforeEach, describe, it, expect } from 'vitest'
 import { render, screen, fireEvent, within } from '@testing-library/react'
 import Hero from './Hero.jsx'
 
@@ -7,6 +7,10 @@ const mini = () => screen.getByTestId('minisite')
 const niche = (label) => screen.getByRole('button', { name: label })
 
 describe('Hero', () => {
+  beforeEach(() => {
+    document.head.querySelectorAll('link[id^="font-"]').forEach((l) => l.remove())
+  })
+
   it('mirrors the typed name into the field, the MiniSite and the domain', () => {
     render(<Hero />)
     fireEvent.change(field(), { target: { value: 'Кава Тут' } })
@@ -63,8 +67,16 @@ describe('Hero', () => {
 
   it('loads the niche fonts on niche change', () => {
     render(<Hero />)
+    expect(document.getElementById('font-oswald')).toBeNull()
     fireEvent.click(niche('СТО'))
     expect(document.getElementById('font-oswald')).not.toBeNull()
+  })
+
+  it('starts loading a niche font on focus, before the switch', () => {
+    render(<Hero />)
+    fireEvent.focus(niche('Манікюр'))
+    expect(document.getElementById('font-tenor-sans')).not.toBeNull()
+    expect(niche('Манікюр')).toHaveAttribute('aria-pressed', 'false')
   })
 
   it('tab order: field → 4 niches → CTA to Telegram', () => {

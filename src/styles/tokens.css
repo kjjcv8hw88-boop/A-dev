@@ -1,7 +1,8 @@
 :root {
   --fog: #ecedea;
   --graphite: #1e2126;
-  --ochre: #b8893a; /* text only at >= 24px (contrast) */
+  --ochre: #b8893a; /* fills only (graphite text on it: 5.13:1); 2.68:1 on fog, so never text */
+  --ochre-text: #a77c35; /* same hue (HSL 37.6°, 52%), L 43.1%: 3.20:1 on fog; text ≥ 24px + underlines */
   --line: rgb(30 33 38 / 0.12);
   /* Spec says 60%; 64% is the lowest that clears 4.5:1 on fog for small labels. */
   --muted: rgb(30 33 38 / 0.64);
