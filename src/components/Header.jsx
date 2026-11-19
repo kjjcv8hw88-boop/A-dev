@@ -1,12 +1,13 @@
+import { Link } from 'react-router-dom'
 import { TELEGRAM } from '../data/contacts.js'
 
 export default function Header() {
   return (
     <header className="header">
       <div className="header__inner">
-        <a className="header__logo" href="/">
+        <Link className="header__logo" to="/">
           Nikita<span>.dev</span>
-        </a>
+        </Link>
         <nav className="header__nav" aria-label="Розділи">
           <a href="#works">Роботи</a>
           <a href="#prices">Ціни</a>
