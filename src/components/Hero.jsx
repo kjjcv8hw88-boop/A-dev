@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { NICHES, NICHE_IDS, previewName, toDomain } from '../data/niches.js'
 import { loadFont } from '../lib/loadFont.js'
 import { TELEGRAM } from '../data/contacts.js'
@@ -104,6 +105,11 @@ export default function Hero() {
           <a className="button button--primary" href={TELEGRAM} target="_blank" rel="noopener noreferrer">
             Хочу такий сайт <span className="arrow">↗</span>
           </a>
+          {input.trim() && (
+            <Link className="work__link" to={`/demo/${nicheId}?name=${encodeURIComponent(name)}`}>
+              Відкрити демо <span className="arrow">↗</span>
+            </Link>
+          )}
           <p className="label hero__note">Лендинг від 3 500 грн · від 5 днів</p>
         </div>
       </div>

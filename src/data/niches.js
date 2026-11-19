@@ -87,6 +87,13 @@ export const NICHES = {
   },
 }
 
+export const CTA = {
+  coffee: 'Забронювати столик',
+  nails: 'Записатися',
+  sto: 'Записатися на ремонт',
+  dental: 'Записатися на огляд',
+}
+
 export function previewName(input, nicheId) {
   const t = String(input ?? '').trim()
   return Array.from(t || NICHES[nicheId].defaultName).slice(0, 32).join('')

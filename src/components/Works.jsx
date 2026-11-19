@@ -1,20 +1,14 @@
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { NICHES, NICHE_IDS } from '../data/niches.js'
-import MiniSite from './MiniSite.jsx'
+import DemoPage from '../pages/DemoPage.jsx'
 import Section from './Section.jsx'
 import { useInView } from '../lib/useInView.js'
-import { loadFont } from '../lib/loadFont.js'
 
 function WorkFrame({ id }) {
   const ref = useRef(null)
   const inView = useInView(ref)
   const n = NICHES[id]
-  useEffect(() => {
-    if (!inView) return
-    loadFont(n.fonts.display)
-    loadFont(n.fonts.body)
-  }, [inView, n])
   return (
     <div
       ref={ref}
@@ -25,7 +19,7 @@ function WorkFrame({ id }) {
       aria-hidden="true"
       style={{ background: n.palette.bg }}
     >
-      {inView && <MiniSite nicheId={id} name={n.defaultName} animateKey={id} />}
+      {inView && <DemoPage nicheId={id} name={n.defaultName} framed />}
     </div>
   )
 }

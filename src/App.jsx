@@ -1,4 +1,6 @@
-import { Link, Route, Routes, useParams } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Route, Routes, useLocation } from 'react-router-dom'
+import DemoRoute from './pages/DemoRoute.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import Works from './components/Works.jsx'
@@ -23,23 +25,26 @@ function Home() {
   )
 }
 
-// Placeholder until the demo pages land.
-function DemoStub() {
-  const { id } = useParams()
-  return (
-    <main className="demo-stub">
-      <p className="label">Демо · {id}</p>
-      <p>Сторінка демо ще в роботі.</p>
-      <Link to="/">← назад</Link>
-    </main>
-  )
+function ScrollToTop() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1))
+    if (target) target.scrollIntoView()
+    else window.scrollTo?.(0, 0)
+    // Only on page change; in-page #anchors are handled by the browser.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname])
+  return null
 }
 
 export default function App() {
   return (
+    <>
+    <ScrollToTop />
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/demo/:id" element={<DemoStub />} />
+      <Route path="/demo/:id" element={<DemoRoute />} />
     </Routes>
+    </>
   )
 }

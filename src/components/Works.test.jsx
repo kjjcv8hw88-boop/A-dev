@@ -54,7 +54,7 @@ describe('Works', () => {
       expect(f).toHaveAttribute('inert')
       expect(f).toHaveAttribute('aria-hidden', 'true')
       expect(f.style.background).not.toBe('')
-      expect(f.querySelector('[data-testid="minisite"]')).toBeNull()
+      expect(f.querySelector('[data-testid="demo-page"]')).toBeNull()
       expect(f.dataset.niche).toBe(NICHE_IDS[i])
     })
   })
@@ -63,6 +63,6 @@ describe('Works', () => {
     const { container } = renderWorks()
     act(() => observers[0].fire())
     const first = container.querySelectorAll('[data-testid="work-frame"]')[0]
-    expect(first.querySelector('[data-testid="minisite"]')).not.toBeNull()
+    expect(first.querySelector('[data-testid="demo-page"]')).not.toBeNull()
   })
 })
