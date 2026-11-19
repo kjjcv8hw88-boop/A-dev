@@ -79,7 +79,7 @@ export const NICHES = {
       'План лікування й ціна до початку',
       'Гарантія на пломби та реставрації',
     ],
-    palette: { bg: '#f4f9fb', fg: '#16303d', accent: '#1f8aa8' },
+    palette: { bg: '#f4f9fb', fg: '#16303d', accent: '#1c7c97' },
     fonts: { display: 'Golos Text', body: 'Golos Text' },
     heroVariant: 'light',
     address: 'просп. Перемоги, 38, Київ',
