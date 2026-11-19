@@ -1,6 +1,11 @@
 import { Link, Route, Routes, useParams } from 'react-router-dom'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
+import Works from './components/Works.jsx'
+import Process from './components/Process.jsx'
+import Prices from './components/Prices.jsx'
+import Contact from './components/Contact.jsx'
+import Footer from './components/Footer.jsx'
 
 function Home() {
   return (
@@ -8,7 +13,12 @@ function Home() {
       <Header />
       <main>
         <Hero />
+        <Works />
+        <Process />
+        <Prices />
+        <Contact />
       </main>
+      <Footer />
     </>
   )
 }
