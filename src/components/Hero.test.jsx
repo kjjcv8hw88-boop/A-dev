@@ -24,7 +24,7 @@ describe('Hero', () => {
     render(<MemoryRouter><Hero /></MemoryRouter>)
     expect(field()).toHaveValue('')
     expect(field()).toHaveAttribute('placeholder', 'Зерно')
-    expect(niche("Кав'ярня")).toHaveAttribute('aria-pressed', 'true')
+    expect(niche('Кав’ярня')).toHaveAttribute('aria-pressed', 'true')
     expect(within(mini()).getAllByText('Зерно').length).toBeGreaterThan(0)
     expect(screen.getByText('zerno.kyiv.ua')).toBeInTheDocument()
   })
@@ -39,7 +39,7 @@ describe('Hero', () => {
   it('switches niche: only the clicked one is pressed, default name shown', () => {
     render(<MemoryRouter><Hero /></MemoryRouter>)
     fireEvent.click(niche('СТО'))
-    for (const label of ["Кав'ярня", 'Манікюр', 'СТО', 'Стоматологія']) {
+    for (const label of ['Кав’ярня', 'Манікюр', 'СТО', 'Стоматологія']) {
       expect(niche(label)).toHaveAttribute('aria-pressed', label === 'СТО' ? 'true' : 'false')
     }
     expect(field()).toHaveValue('')
@@ -88,7 +88,7 @@ describe('Hero', () => {
     expect(focusable.some((el) => Number(el.getAttribute('tabindex')) > 0)).toBe(false)
     expect(focusable.slice(0, 6).map((el) => el.getAttribute('aria-label') || el.textContent)).toEqual([
       'Назва вашого бізнесу',
-      "Кав'ярня",
+      'Кав’ярня',
       'Манікюр',
       'СТО',
       'Стоматологія',

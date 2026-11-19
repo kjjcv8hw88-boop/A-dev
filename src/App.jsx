@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import DemoRoute from './pages/DemoRoute.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
@@ -9,7 +9,12 @@ import Prices from './components/Prices.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 
+export const HOME_TITLE = 'Nikita.dev — сайти для малого бізнесу в Києві'
+
 function Home() {
+  useEffect(() => {
+    document.title = HOME_TITLE
+  }, [])
   return (
     <>
       <Header />
@@ -44,6 +49,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/demo/:id" element={<DemoRoute />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
     </>
   )

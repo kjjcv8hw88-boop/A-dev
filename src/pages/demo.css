@@ -13,11 +13,26 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   min-height: 44px;
   padding: 0 var(--gutter);
   background: var(--graphite);
   color: var(--fog);
   font: 400 12px/1.4 var(--font-mono);
+}
+
+.demo__banner > * {
+  white-space: nowrap;
+}
+
+.demo__banner-label {
+  opacity: 0.8;
+}
+
+@media (max-width: 520px) {
+  .demo__banner-label {
+    display: none;
+  }
 }
 
 .demo__banner a {
@@ -209,6 +224,11 @@
 .demo--nails .demo__tagline {
   margin-left: auto;
   margin-right: auto;
+}
+
+.demo--nails .demo__logo,
+.demo--nails .demo__title {
+  font-weight: 400;
 }
 
 .demo--nails .demo__title {

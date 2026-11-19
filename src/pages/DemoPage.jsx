@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom'
 import { CTA, NICHES } from '../data/niches.js'
 import { loadFont } from '../lib/loadFont.js'
 import { textOn } from '../lib/contrast.js'
+import { TELEGRAM } from '../data/contacts.js'
 import './demo.css'
 
 const REVIEWS = {
   coffee: [
-    { text: 'Найкращий капучино на районі, і завжди є місце посидіти з ноутбуком.', who: 'Олена, гостя' },
+    { text: 'Найкращий капучино в районі, і завжди є місце посидіти з ноутбуком.', who: 'Олена, гостя' },
     { text: 'Беру фільтр щоранку дорогою на роботу. Швидко і смачно.', who: 'Андрій, гість' },
   ],
   nails: [
@@ -52,8 +53,11 @@ export default function DemoPage({ nicheId, name, framed = false }) {
     >
       {!framed && (
         <div className="demo__banner">
-          <span>Демо від Nikita.dev</span>
           <Link to="/">← назад</Link>
+          <span className="demo__banner-label">Демо від Nikita.dev</span>
+          <a href={TELEGRAM} target="_blank" rel="noopener noreferrer">
+            Хочу такий сайт ↗
+          </a>
         </div>
       )}
 
@@ -76,7 +80,7 @@ export default function DemoPage({ nicheId, name, framed = false }) {
         </a>
       </section>
 
-      <section className="demo__section" id="d-services">
+      <section className="demo__section" id={framed ? undefined : 'd-services'}>
         <H2 className="demo__h2">Послуги та ціни</H2>
         <ul className="demo__services">
           {n.services.map((s) => (
@@ -110,7 +114,7 @@ export default function DemoPage({ nicheId, name, framed = false }) {
         </div>
       </section>
 
-      <footer className="demo__section demo__footer" id="d-contacts">
+      <footer className="demo__section demo__footer" id={framed ? undefined : 'd-contacts'}>
         <div>
           <H2 className="demo__h2">Як нас знайти</H2>
           <p>{n.address}</p>

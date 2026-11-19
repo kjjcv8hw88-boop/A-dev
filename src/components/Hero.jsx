@@ -5,9 +5,6 @@ import { loadFont } from '../lib/loadFont.js'
 import { TELEGRAM } from '../data/contacts.js'
 import MiniSite from './MiniSite.jsx'
 
-// Already loaded by index.html.
-const SITE_FONTS = new Set(['Literata', 'Golos Text'])
-
 export default function Hero() {
   const [nicheId, setNicheId] = useState('coffee')
   const [input, setInput] = useState('')
@@ -20,9 +17,8 @@ export default function Hero() {
   // so the font request is in flight before the MiniSite starts assembling.
   function warmFonts(id) {
     const { display, body } = NICHES[id].fonts
-    for (const family of new Set([display, body])) {
-      if (!SITE_FONTS.has(family)) loadFont(family)
-    }
+    loadFont(display)
+    loadFont(body)
   }
 
   function pickNiche(id) {
@@ -69,11 +65,6 @@ export default function Hero() {
           <div className="niches" role="group" aria-labelledby="niche-label">
             {NICHE_IDS.map((id, i) => (
               <span key={id} className="niches__item">
-                {i > 0 && (
-                  <span className="niches__sep" aria-hidden="true">
-                    /
-                  </span>
-                )}
                 <button
                   type="button"
                   className="niches__button"
@@ -84,6 +75,11 @@ export default function Hero() {
                 >
                   {NICHES[id].label}
                 </button>
+                {i < NICHE_IDS.length - 1 && (
+                  <span className="niches__sep" aria-hidden="true">
+                    /
+                  </span>
+                )}
               </span>
             ))}
           </div>

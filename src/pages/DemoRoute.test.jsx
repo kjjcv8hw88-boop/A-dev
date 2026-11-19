@@ -50,7 +50,7 @@ describe('/demo/:id', () => {
     const n = NICHES[id]
     n.services.forEach((s) => {
       expect(screen.getByText(s.name)).toBeInTheDocument()
-      expect(screen.getAllByText(s.price).length).toBeGreaterThan(0)
+      expect(screen.getAllByText(s.price, { normalizer: (t) => t.trim() }).length).toBeGreaterThan(0)
     })
     n.perks.forEach((p) => expect(screen.getByText(p)).toBeInTheDocument())
     expect(screen.getAllByText(n.address).length).toBeGreaterThan(0)

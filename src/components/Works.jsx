@@ -38,7 +38,7 @@ export default function Works() {
                   <h3 className="work__name">{n.defaultName}</h3>
                   <p className="label">{n.label} · демо</p>
                 </div>
-                <Link className="work__link" to={`/demo/${id}`}>
+                <Link className="work__link" to={`/demo/${id}`} aria-label={`Відкрити демо ${n.defaultName}`}>
                   Відкрити <span className="arrow">↗</span>
                 </Link>
               </div>

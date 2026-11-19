@@ -211,7 +211,7 @@ a:hover .arrow {
 .hero__title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(40px, 6vw, 88px);
+  font-size: clamp(32px, 9.2vw, 88px);
   line-height: 1.06;
   letter-spacing: -0.025em;
 }
@@ -371,8 +371,8 @@ a:hover .arrow {
 }
 
 .mini__block {
-  animation: assemble 400ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i) * 70ms);
+  animation: assemble 300ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 60ms);
 }
 
 .mini__nav {
@@ -381,6 +381,10 @@ a:hover .arrow {
   align-items: baseline;
   gap: 16px;
   font-size: 12px;
+}
+
+[data-niche='nails'] .mini__logo {
+  font-weight: 400;
 }
 
 .mini__logo {
@@ -581,9 +585,6 @@ a:hover .arrow {
   }
 }
 
-/* ---------- demo stub ---------- */
-
-
 /* ---------- sections ---------- */
 
 .section {
@@ -629,9 +630,6 @@ h3 {
   pointer-events: none;
 }
 
-.work__frame .mini {
-  min-height: 100%;
-}
 
 .work__meta {
   display: flex;
