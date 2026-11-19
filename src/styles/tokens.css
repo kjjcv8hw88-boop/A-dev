@@ -1,0 +1,22 @@
+:root {
+  --fog: #ecedea;
+  --graphite: #1e2126;
+  --ochre: #b8893a; /* text only at >= 24px (contrast) */
+  --line: rgb(30 33 38 / 0.12);
+  /* Spec says 60%; 64% is the lowest that clears 4.5:1 on fog for small labels. */
+  --muted: rgb(30 33 38 / 0.64);
+
+  --font-display: 'Literata', Georgia, 'Times New Roman', serif;
+  --font-body: 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --gutter: 24px;
+  --max: 1200px;
+  --col-gap: 24px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
+  }
+}

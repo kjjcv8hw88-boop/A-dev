@@ -1,0 +1,20 @@
+import { TELEGRAM } from '../data/contacts.js'
+
+export default function Header() {
+  return (
+    <header className="header">
+      <div className="header__inner">
+        <a className="header__logo" href="/">
+          Nikita<span>.dev</span>
+        </a>
+        <nav className="header__nav" aria-label="Розділи">
+          <a href="#works">Роботи</a>
+          <a href="#prices">Ціни</a>
+        </nav>
+        <a className="button button--dark header__cta" href={TELEGRAM} target="_blank" rel="noopener noreferrer">
+          Написати <span className="arrow">↗</span>
+        </a>
+      </div>
+    </header>
+  )
+}

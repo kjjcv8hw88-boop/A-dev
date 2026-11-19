@@ -89,7 +89,7 @@ export const NICHES = {
 
 export function previewName(input, nicheId) {
   const t = String(input ?? '').trim()
-  return (t || NICHES[nicheId].defaultName).slice(0, 32)
+  return Array.from(t || NICHES[nicheId].defaultName).slice(0, 32).join('')
 }
 
 const MAP = {

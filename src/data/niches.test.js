@@ -13,6 +13,10 @@ describe('niches', () => {
     expect(previewName('x'.repeat(60), 'coffee')).toHaveLength(32)
   })
 
+  it('previewName cuts by code points, never splitting an emoji', () => {
+    expect(previewName('x'.repeat(31) + '🙂y', 'coffee')).toBe('x'.repeat(31) + '🙂')
+  })
+
   it('toDomain', () => {
     expect(toDomain('Зерно')).toBe('zerno.kyiv.ua')
     expect(toDomain('Гараж 17')).toBe('harazh17.kyiv.ua')
