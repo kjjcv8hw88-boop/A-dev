@@ -23,7 +23,7 @@ npm run preview    # перегляд зібраної версії
 - `src/components/` — розділи головної (Hero, Works, Process, Prices, Contact).
 - `src/pages/` — демо-сторінки.
 - `src/styles/tokens.css` — кольори, шрифти, відступи.
-- `src/components/Prices.jsx` — тексти «що входить» (позначені `draft`, перевірте).
+- `src/components/Prices.jsx` — тарифи, ціни, строки й «що входить».
 
 ## Деплой на Vercel
 

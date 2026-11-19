@@ -1,7 +1,6 @@
 import Section from './Section.jsx'
 import { TELEGRAM } from '../data/contacts.js'
 
-// draft: «що входить» — уточнити у власника (домен і хостинг на рік — так чи ні)
 const PLANS = [
   {
     name: 'Лендинг',
