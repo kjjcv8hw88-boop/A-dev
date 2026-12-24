@@ -7,22 +7,48 @@
 <meta name="referrer" content="no-referrer">
 <title>Открываю Gmail</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 16px; background: #000; color: #fff; font: 17px -apple-system, sans-serif; text-align: center; }
-  a { color: #FF7A45; padding: 12px; }
+  body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-content: center; gap: 16px; padding: 24px; box-sizing: border-box; background: #000; color: #fff; font: 17px/1.4 -apple-system, sans-serif; text-align: center; }
+  a, .plain { color: #FF7A45; padding: 12px; background: none; border: 0; font: inherit; text-decoration: underline; }
+  form { display: grid; gap: 12px; }
+  input, .main { font: inherit; padding: 14px; border-radius: 12px; border: 1px solid #555; background: #111; color: #fff; }
+  .main { background: #FF7A45; border-color: #FF7A45; color: #000; font-weight: 600; }
+  small { color: #aaa; }
+  [hidden] { display: none; }
 </style>
 </head>
 <body>
-<a id="app" href="googlegmail://">Открыть в приложении Gmail</a>
+<form id="ask" hidden>
+  <label for="mail">В каком аккаунте Gmail эти письма?</label>
+  <input id="mail" type="email" autocomplete="email" autocapitalize="none" placeholder="имя@gmail.com" required>
+  <button class="main">Сохранить и открыть</button>
+  <small>Адрес хранится только в этом браузере и никуда не отправляется.</small>
+</form>
+<a id="app" hidden>Открыть письмо в приложении Gmail</a>
 <a id="web" href="https://mail.google.com/">Открыть это письмо в браузере</a>
+<button id="change" class="plain" type="button" hidden>Сменить аккаунт</button>
 <script>
-  // The id stays after "#", so the browser never sends it to the server.
-  // Only a hex Gmail id is accepted: the page cannot be used to redirect anywhere else.
-  const id = location.hash.slice(1);
-  // The Gmail app rejects links to a single thread ("Unable to understand the link"), so it opens at the inbox.
-  if (/^[0-9a-f]{10,20}$/i.test(id)) {
-    document.getElementById("web").href = "https://mail.google.com/mail/#all/" + id;
+  // The thread id stays after "#", so it is never sent to the server. Only a hex Gmail id is accepted.
+  const $ = id => document.getElementById(id), KEY = "gmail-account";
+  const id = /^#[0-9a-f]{10,16}$/i.test(location.hash) ? location.hash.slice(1) : "";
+  const saved = () => { try { return localStorage.getItem(KEY) || ""; } catch { return ""; } };
+  // The app knows a thread by "thread-f:" and the decimal form of its hex id.
+  const appLink = mail => "googlegmail://conversation/?conversationID=thread-f:" + BigInt("0x" + id) + "&account=" + encodeURIComponent(mail).replace("%40", "@");
+  const open = mail => {
+    $("app").href = appLink(mail);
+    $("ask").hidden = true; $("app").hidden = $("change").hidden = false;
+    location.href = $("app").href;
+  };
+  if (id) {
+    $("web").href = "https://mail.google.com/mail/#all/" + id;
+    if (saved()) open(saved()); else $("ask").hidden = false;
   }
-  location.href = document.getElementById("app").href;
+  $("ask").addEventListener("submit", e => {
+    e.preventDefault();
+    const mail = $("mail").value.trim();
+    try { localStorage.setItem(KEY, mail); } catch {}
+    open(mail);
+  });
+  $("change").addEventListener("click", () => { $("mail").value = saved(); $("ask").hidden = false; $("app").hidden = $("change").hidden = true; });
 </script>
 </body>
 </html>
