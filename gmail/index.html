@@ -13,13 +13,13 @@
 </head>
 <body>
 <a id="app" href="googlegmail://">Открыть в приложении Gmail</a>
-<a id="web" href="https://mail.google.com/">Открыть в браузере</a>
+<a id="web" href="https://mail.google.com/">Открыть это письмо в браузере</a>
 <script>
   // The id stays after "#", so the browser never sends it to the server.
   // Only a hex Gmail id is accepted: the page cannot be used to redirect anywhere else.
   const id = location.hash.slice(1);
+  // The Gmail app rejects links to a single thread ("Unable to understand the link"), so it opens at the inbox.
   if (/^[0-9a-f]{10,20}$/i.test(id)) {
-    document.getElementById("app").href = "googlegmail:///thread?th=" + id;
     document.getElementById("web").href = "https://mail.google.com/mail/#all/" + id;
   }
   location.href = document.getElementById("app").href;
