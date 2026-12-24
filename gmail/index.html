@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Открываю Gmail</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 16px; background: #000; color: #fff; font: 17px -apple-system, sans-serif; text-align: center; }
+  a { color: #FF7A45; padding: 12px; }
+</style>
+</head>
+<body>
+<a id="app" href="googlegmail://">Открыть в приложении Gmail</a>
+<a id="web" href="https://mail.google.com/">Открыть в браузере</a>
+<script>
+  // The id stays after "#", so the browser never sends it to the server.
+  // Only a hex Gmail id is accepted: the page cannot be used to redirect anywhere else.
+  const id = location.hash.slice(1);
+  if (/^[0-9a-f]{10,20}$/i.test(id)) {
+    document.getElementById("app").href = "googlegmail:///thread?th=" + id;
+    document.getElementById("web").href = "https://mail.google.com/mail/#all/" + id;
+  }
+  location.href = document.getElementById("app").href;
+</script>
+</body>
+</html>
